@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scribe | Medical Audio Transcription</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-stethoscope"></i>
+                <h1>Scribe <span>Medical AI</span></h1>
+            </div>
+            <p class="subtitle">Upload a doctor-patient conversation and receive a beautifully formatted, speaker-labeled transcript instantly.</p>
+        </header>
+
+        <section class="upload-section">
+            <div id="drop-zone" class="drop-zone">
+                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                <p>Drag & Drop your audio file here</p>
+                <span class="or-text">or</span>
+                <label for="file-upload" class="upload-btn">Browse Files</label>
+                <input type="file" id="file-upload" accept="audio/wav, audio/mp3, audio/mpeg" hidden>
+                <p class="file-name" id="file-name">Supports WAV & MP3</p>
+            </div>
+            
+            <button id="transcribe-btn" class="primary-btn" disabled>
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Transcript
+            </button>
+        </section>
+
+        <!-- Loading State -->
+        <section id="loading-state" class="loading-state hidden">
+            <div class="loader"></div>
+            <p class="loading-text">Analyzing audio and separating speakers...</p>
+            <p class="loading-subtext">This may take a minute depending on the file length.</p>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="results-section hidden">
+            
+            <div class="summary-cards">
+                <div class="card">
+                    <i class="fa-regular fa-clock card-icon"></i>
+                    <div class="card-content">
+                        <span class="card-title">Duration</span>
+                        <h3 id="summary-duration">0.0s</h3>
+                    </div>
+                </div>
+                <div class="card">
+                    <i class="fa-solid fa-layer-group card-icon"></i>
+                    <div class="card-content">
+                        <span class="card-title">Total Segments</span>
+                        <h3 id="summary-segments">0</h3>
+                    </div>
+                </div>
+                <div class="card doctor-card">
+                    <i class="fa-solid fa-user-doctor card-icon"></i>
+                    <div class="card-content">
+                        <span class="card-title">Doctor Segments</span>
+                        <h3 id="summary-doctor">0</h3>
+                    </div>
+                </div>
+                <div class="card patient-card">
+                    <i class="fa-solid fa-bed-pulse card-icon"></i>
+                    <div class="card-content">
+                        <span class="card-title">Patient Segments</span>
+                        <h3 id="summary-patient">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transcript-container">
+                <div class="transcript-header">
+                    <h2>Conversation Transcript</h2>
+                    <button id="copy-btn" class="secondary-btn">
+                        <i class="fa-regular fa-copy"></i> Copy
+                    </button>
+                </div>
+                <div id="transcript-content" class="transcript-content">
+                    <!-- Chat bubbles will be injected here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
